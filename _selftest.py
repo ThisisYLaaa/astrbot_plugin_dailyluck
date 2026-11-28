@@ -9,6 +9,7 @@ import os
 import sys
 import tempfile
 import types
+from datetime import datetime, timedelta
 from pathlib import Path
 
 PLUGIN = Path(__file__).resolve().parent / "main.py"
@@ -175,14 +176,17 @@ async def main():
     week = await plugin._cmd_week(AstrMessageEvent("30001", "无历史", "999", "-luck week"))
     check("周报空历史提示", "还没有历史记录" in week, repr(week))
     st = await plugin._load_state()
+    # 历史日期必须相对「今天」构造：原先写死 2026-10-12 ~ 10-18，
+    # 只有在那几天跑才会让 _record 认为连击延续，其它日子必挂（测试自身的缺陷）。
+    _base = datetime.strptime(plugin._today(), "%Y-%m-%d")
+    _seed = ((6, 12), (5, 200), (4, 0), (3, 180), (2, 60), (1, 240), (0, 100))
     st["stats"]["10001"]["history"] = {
-        "2026-10-12": 12, "2026-10-13": 200, "2026-10-14": 0,
-        "2026-10-15": 180, "2026-10-16": 60, "2026-10-17": 240,
-        "2026-10-18": 100,
+        (_base - timedelta(days=off)).strftime("%Y-%m-%d"): val for off, val in _seed
     }
     await plugin._save_state()
     week = await plugin._cmd_week(ev)
-    check("周报柱状", "平均" in week and "本周最佳" in week and "2026-10-17" in week)
+    _best_day = (_base - timedelta(days=1)).strftime("%Y-%m-%d")
+    check("周报柱状", "平均" in week and "本周最佳" in week and _best_day in week)
 
     # 9. 连击徽章逻辑
     st = await plugin._load_state()
