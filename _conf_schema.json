@@ -1,0 +1,130 @@
+{
+  "timezone_offset": {
+    "description": "时区偏移（小时）",
+    "type": "int",
+    "hint": "决定「今天」是哪一天。跨时区会导致同一天不同结果。",
+    "default": 8,
+    "options": [-12, -8, -5, 0, 1, 5, 7, 8, 9, 10, 12, 14],
+    "labels": ["UTC-12", "UTC-8 (美西)", "UTC-5 (美东)", "UTC+0 (伦敦)", "UTC+1 (巴黎)", "UTC+5 (新德里)", "UTC+7 (曼谷)", "UTC+8 (北京)", "UTC+9 (东京)", "UTC+10 (悉尼)", "UTC+12", "UTC+14"]
+  },
+  "max_value": {
+    "description": "指数最大值",
+    "type": "int",
+    "hint": "指数计算的范围上限。也可用 `-luck max <数值>` 即时修改。",
+    "default": 250,
+    "min": 50,
+    "max": 10000
+  },
+  "reset_threshold": {
+    "description": "归零阈值",
+    "type": "int",
+    "hint": "计算结果超过此值（不含）则归零。建议 ≤ 指数最大值。",
+    "default": 200,
+    "min": 0,
+    "max": 10000
+  },
+  "luck_best_text": {
+    "description": "运势 >100 时的追加语",
+    "type": "text",
+    "hint": "`-luck` 指数偏高时附在后面的那句话。",
+    "default": "你今天的运气也太好了吧！"
+  },
+  "luck_worst_text": {
+    "description": "运势归零时的追加语",
+    "type": "text",
+    "hint": "`-luck` 结果为 0 时附在后面的那句话。",
+    "default": "你今天的运气也太差了吧！"
+  },
+  "fuck_high_text": {
+    "description": "南梁指数 >100 时的追加语",
+    "type": "text",
+    "hint": "`-fuck` 指数偏高时附在后面的那句话。",
+    "default": "杂鱼~ 今天的雌二醇超标了喵~"
+  },
+  "api_id": {
+    "description": "万年历接口 ID（`-duck` 用）",
+    "type": "string",
+    "hint": "来自 cn.apihz.cn 的账号 ID。留空则 `-duck` 只报指数、不查宜忌。",
+    "default": ""
+  },
+  "api_key": {
+    "description": "万年历接口 KEY（`-duck` 用）",
+    "type": "string",
+    "hint": "与上面的 ID 配对。",
+    "default": ""
+  },
+  "duck_timeout": {
+    "description": "万年历接口超时（秒）",
+    "type": "float",
+    "hint": "超时会降级成一句提示，不会卡住回复。",
+    "default": 15.0,
+    "min": 1.0,
+    "max": 60.0
+  },
+  "duck_fail_text": {
+    "description": "万年历查询失败时的文案",
+    "type": "text",
+    "hint": "接口返回了但不是成功码时用。",
+    "default": "查询失败，请稍后再试。"
+  },
+  "duck_error_text": {
+    "description": "万年历请求异常时的文案",
+    "type": "text",
+    "hint": "网络异常 / 超时时用。",
+    "default": "请求出错,请查看日志"
+  },
+  "enable_dimensions": {
+    "description": "指数多维解读（A 模块）",
+    "type": "bool",
+    "hint": "在原有运势后追加运势雷达、分档文案、进度条、幸运数字/颜色/方位/宜忌。",
+    "default": true
+  },
+  "dim_text": {
+    "description": "分档文案池（每行一条）",
+    "type": "text",
+    "hint": "按运势档位随机抽取，同一人同一天固定。行内用「|」分隔档位标签，格式：档位|文案。留空则用内置池。",
+    "default": ""
+  },
+  "enable_card": {
+    "description": "今日抽卡（B 模块）",
+    "type": "bool",
+    "hint": "开启 `-luck card`：SSR/SR/R/N 卡池，确定性同日固定，带保底。",
+    "default": true
+  },
+  "enable_rank": {
+    "description": "群内运势榜（C 模块）",
+    "type": "bool",
+    "hint": "开启 `-luck rank`：群内今日榜单 top N + 祝贺/嘲讽文案。",
+    "default": true
+  },
+  "enable_badge": {
+    "description": "成就与周报（D 模块）",
+    "type": "bool",
+    "hint": "开启 `-luck badge` 成就墙与 `-luck week` 七日走势。",
+    "default": true
+  },
+  "rank_size": {
+    "description": "榜单展示人数",
+    "type": "int",
+    "hint": "`-luck rank` 输出前 N 名（含最欧/最惨榜）。",
+    "default": 5,
+    "min": 1,
+    "max": 20
+  },
+  "rank_cooldown_sec": {
+    "description": "榜单冷却（秒）",
+    "type": "int",
+    "hint": "同一人查询榜单的最小间隔，防刷屏。0 表示不限制。",
+    "default": 60,
+    "min": 0,
+    "max": 3600
+  },
+  "dim_bar_width": {
+    "description": "进度条格数",
+    "type": "int",
+    "hint": "运势雷达进度条的格子数量。",
+    "default": 10,
+    "min": 5,
+    "max": 20
+  }
+}

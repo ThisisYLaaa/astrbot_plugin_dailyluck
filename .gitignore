@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# 本地备份
+*.bak
+*.bak_*
+*.bak-*
+
+# 环境
+.env
+.venv/
+venv/
+
+# 系统
+.DS_Store
+Thumbs.db

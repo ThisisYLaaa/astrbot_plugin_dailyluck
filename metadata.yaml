@@ -1,0 +1,6 @@
+name: astrbot_plugin_dailyluck
+display_name: 每日运势
+desc: 每日运势指数（-luck / -fuck / -duck）：基于 QQ、日期与关键词的确定性算法，同一天同一人结果固定；-duck 另查万年历宜忌。趣味增强：运势雷达与幸运物、-luck card 抽卡（含保底）、-luck rank 群内今日榜、-luck badge / -luck week 成就与七日走势。从 astrbot_plugin_personal_toolbox 中剥离为独立插件。
+version: v1.1.0
+author: Leaked翼龙
+repo: ""
