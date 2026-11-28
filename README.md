@@ -105,7 +105,7 @@ val = 0 if val > reset_threshold
 - **`-luck week` 也没了**：周报跟着 `enable_badge` 这个开关走，不是独立开关。
 - **`-luck max` 改完重启又变回去**：只有 `AstrBotConfig` 提供 `save_config` 时才会写盘；拿不到就只在本次进程内生效，建议直接改配置项 `max_value`。
 - **`state.json` 手改坏了**：不会崩，读失败会记 error 并当空状态继续跑（历史会丢）。
-- **`_selftest.py` 跑不起来**：脚本顶部有一个 `PLUGIN` 常量指向 `main.py` 的绝对路径，先把它改成你自己的插件路径。
+- **`_selftest.py` 报编码错（或看着像「跑不起来」）**：不用改任何路径——脚本里的 `PLUGIN` 已经是相对定位（`Path(__file__).resolve().parent / "main.py"`），直接 `python _selftest.py` 即可，31 项检查全绿、末行 `ALL CHECKS PASSED`；只有在控制台编码不对、报 `UnicodeEncodeError` 时，先在 PowerShell 里 `$env:PYTHONIOENCODING='utf-8'` 再跑。
 
 ## 7. 自检
 
