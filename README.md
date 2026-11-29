@@ -105,14 +105,9 @@ val = 0 if val > reset_threshold
 - **`-luck week` 也没了**：周报跟着 `enable_badge` 这个开关走，不是独立开关。
 - **`-luck max` 改完重启又变回去**：只有 `AstrBotConfig` 提供 `save_config` 时才会写盘；拿不到就只在本次进程内生效，建议直接改配置项 `max_value`。
 - **`state.json` 手改坏了**：不会崩，读失败会记 error 并当空状态继续跑（历史会丢）。
-- **`_selftest.py` 报编码错（或看着像「跑不起来」）**：不用改任何路径——脚本里的 `PLUGIN` 已经是相对定位（`Path(__file__).resolve().parent / "main.py"`），直接 `python _selftest.py` 即可，31 项检查全绿、末行 `ALL CHECKS PASSED`；只有在控制台编码不对、报 `UnicodeEncodeError` 时，先在 PowerShell 里 `$env:PYTHONIOENCODING='utf-8'` 再跑。
 
-## 7. 自检
+## 7. 自检（不随仓库发布）
 
-把 `astrbot` 依赖打桩后直接加载 `main.py` 跑核心逻辑，不联网、不加载 AstrBot：
+`_selftest.py` 只在作者本地保留，**本仓库不含这个文件** —— 拉下来找不到它是正常的，插件运行不依赖它。它的做法是：把 `astrbot` 依赖打桩后直接加载 `main.py`，不联网、不加载 AstrBot，覆盖算法与原版一致性、分档文案池、进度条与评级、A 模块确定性、抽卡与保底、群榜、徽章、周报、状态瘦身。
 
-```bash
-python _selftest.py
-```
-
-覆盖算法与原版一致性、分档文案池、进度条与评级、A 模块确定性、抽卡与保底、群榜、徽章、周报、状态瘦身。全部通过时会打印 `ALL CHECKS PASSED`。
+想自己写一份，照着做个最小桩即可：`astrbot.api.AstrBotConfig = dict`、`astrbot.api.logger` 换成 `SimpleNamespace`，再用 `importlib` 按路径加载 `main.py`。

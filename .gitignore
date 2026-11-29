@@ -15,3 +15,6 @@ venv/
 # 系统
 .DS_Store
 Thumbs.db
+
+# 测试脚本/夹具只在本地跑，不随仓库发布
+/_selftest.py
